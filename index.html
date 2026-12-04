@@ -174,13 +174,13 @@
 <body>
 <div class="wrap">
   <h1>Morse Maze <span class="morse">·− −−·</span></h1>
-  <p class="tagline">A Pac-Man-style chase through a maze that <b>spells a word in golden walls</b>. Gobble dits and dahs — every one sounds its real Morse tone. Pick your flying pig, or switch to the <b>K0DOG</b> kennel and run as a dog.</p>
+  <p class="tagline">A Pac-Man-style chase through a maze that <b>spells a word in golden walls</b>. Gobble dits and dahs — every one sounds its real Morse tone. Pick your dog from the <b>K0DOG</b> kennel and run the maze on four paws.</p>
 
   <div class="hud" aria-live="polite">
     <div class="stat"><div class="k">Score</div><div class="v" id="hudScore">0</div></div>
     <div class="stat"><div class="k">Level</div><div class="v" id="hudLevel">1</div></div>
     <div class="stat word"><div class="k">Maze spells</div><div class="v" id="hudWord">—</div></div>
-    <div class="stat"><div class="k">Lives</div><div class="v" id="hudLives">🐷🐷🐷</div></div>
+    <div class="stat"><div class="k">Lives</div><div class="v" id="hudLives">🐶🐶🐶</div></div>
     <div class="stat"><div class="k">Left to eat</div><div class="v" id="hudLeft">0</div></div>
   </div>
   <div class="fxrow" id="fxRow">
@@ -194,12 +194,8 @@
     <canvas id="game" width="806" height="494" aria-label="Morse Maze game board"></canvas>
 
     <div class="overlay" id="menuOverlay">
-      <h2 id="menuTitle">Choose your flyer</h2>
-      <p>Two stables, one maze. The <b>Flying Pigs</b> fly for the sty — the <b>K0DOG</b> kennel runs the same maze on four paws. Every character has its own little edge.</p>
-      <div class="modetabs" role="tablist" aria-label="Choose club">
-        <button class="modetab" id="tabPig" role="tab" aria-selected="true">🐷 Flying Pigs</button>
-        <button class="modetab" id="tabDog" role="tab" aria-selected="false">🐶 K0DOG Kennel</button>
-      </div>
+      <h2 id="menuTitle">Choose your dog — K0DOG kennel</h2>
+      <p>Twelve dogs in the kennel, one maze. Every dog has its own little edge — pick the pup that fits how you run.</p>
       <div class="chargrid" id="charGrid"></div>
       <button class="bigbtn" id="startBtn">▶ Start keying</button>
       <p style="margin-top:12px">Steer with <span class="kbd">← ↑ ↓ →</span> or <span class="kbd">W A S D</span>, swipe the maze, or use the pad below. Sound on — the dits and dahs are the whole point.</p>
@@ -252,7 +248,7 @@
     </section>
     <section class="info">
       <h3>Power-ups from the shack</h3>
-      <div class="pu"><div class="ic">🔥</div><div class="tx"><b id="puRageName">Bacon Rage</b>QRM turns blue and edible for a few seconds. Chomp them all.</div></div>
+      <div class="pu"><div class="ic">🔥</div><div class="tx"><b id="puRageName">Steak Rage</b>QRM turns blue and edible for a few seconds. Chomp them all.</div></div>
       <div class="pu"><div class="ic">☕</div><div class="tx"><b>Espresso Zoom</b>A strong cup — you move half again as fast until it wears off.</div></div>
       <div class="pu"><div class="ic">🧲</div><div class="tx"><b>Antenna Magnet</b>Your signal pulls in every dit and dah within reach, no detour needed.</div></div>
       <div class="pu"><div class="ic">❄️</div><div class="tx"><b>Noise Blanker</b>Freezes all QRM in place. Eat in peace, or line up a snack.</div></div>
@@ -260,7 +256,7 @@
     </section>
   </div>
 
-  <footer>Built for the Flying Pigs and the K0DOG club — 73, and mind the QRM. ·−·−·</footer>
+  <footer>Built for the K0DOG club — 73, and mind the QRM. ·−·−·</footer>
 </div>
 <script>
 "use strict";
@@ -297,20 +293,10 @@ var FONT = {
   "7":["11111","00001","00010","00100","01000","01000","01000"]
 };
 var WORDS = {
-  pig:["PIG","OINK","FLY","HAM","CQ","SOS","QRP","BACON","WINGS","STY"],
   dog:["DOG","BARK","WOOF","PAWS","BONE","FETCH","K0DOG","TAIL","SIT","RUN"]
 };
 WORDS.dog = WORDS.dog.filter(function(w){ return w.split("").every(function(c){ return FONT[c]; }); });
-WORDS.pig = WORDS.pig.filter(function(w){ return w.split("").every(function(c){ return FONT[c]; }); });
 
-var PIGS = [
-  { name:"Porkchop", breed:"Classic Flying Pig", emoji:"🐷", acc:"",     tint:"#f6a8bd", spd:1.00, mag:0, rage:1.0, trait:"Balanced flyer" },
-  { name:"Wilbur",   breed:"Heritage Hog",       emoji:"🐖", acc:"",     tint:"#e8909f", spd:0.96, mag:1, rage:1.0, trait:"Snout magnet" },
-  { name:"Capt. Oink",breed:"Aviator Pig",        emoji:"🐷", acc:"🕶️", tint:"#f6c453", spd:1.10, mag:0, rage:0.9, trait:"Fast wings" },
-  { name:"Piglet",   breed:"Runt of the Litter",  emoji:"🐷", acc:"🎀",  tint:"#ffd3e0", spd:1.05, mag:0, rage:1.2, trait:"Long rage" },
-  { name:"Hambone",  breed:"Show Pig",            emoji:"🐖", acc:"🎩",  tint:"#c9a7eb", spd:0.94, mag:1, rage:1.2, trait:"Magnet + long rage" },
-  { name:"Squealer", breed:"Barnstormer",         emoji:"🐷", acc:"🧣",  tint:"#9fd8c9", spd:1.07, mag:0, rage:1.1, trait:"Quick + keen" }
-];
 var DOGS = [
   { name:"Rex",      breed:"German Shepherd", emoji:"🐕",  acc:"",     tint:"#c98d4b", spd:1.02, mag:0, rage:1.0, trait:"Loyal all-rounder" },
   { name:"Biscuit",  breed:"Corgi",           emoji:"🐶",  acc:"",     tint:"#e8a34c", spd:0.95, mag:1, rage:1.0, trait:"Low-rider sniffer · magnet" },
@@ -326,11 +312,6 @@ var DOGS = [
   { name:"Princess", breed:"Pomeranian",      emoji:"🐩",  acc:"👑",  tint:"#f6c453", spd:1.08, mag:0, rage:1.05, trait:"Tiny but mighty" }
 ];
 var GHOST_DEFS = {
-  pig:[
-    { name:"Static", color:"#e5484d" }, { name:"Hum", color:"#f76b15" },
-    { name:"Squeal", color:"#e93d82" }, { name:"Drift", color:"#12a594" },
-    { name:"Splatter", color:"#8e4ec6" }, { name:"Fade", color:"#3e9bdc" }
-  ],
   dog:[
     { name:"Mailman", color:"#e5484d" }, { name:"Vacuum", color:"#f76b15" },
     { name:"Squirrel", color:"#e93d82" }, { name:"The Cat", color:"#12a594" },
@@ -447,8 +428,8 @@ function buildMaze(word){
 /* ============================== GAME STATE ============================== */
 var canvas = document.getElementById("game");
 var ctx = canvas.getContext("2d");
-var mode = "pig";                 /* "pig" | "dog" */
-var character = PIGS[0];
+var mode = "dog";
+var character = DOGS[0];
 var state = "menu";               /* menu | playing | paused | dying | levelclear | gameover */
 var level = 1, score = 0, lives = 3, bonusGivenAt = 0;
 var maze = null, pelletsLeft = 0;
@@ -541,7 +522,7 @@ function updateHUD(){
   $("hudScore").textContent = score;
   $("hudLevel").textContent = level;
   $("hudWord").textContent = maze ? maze.word : "—";
-  var icon = mode === "pig" ? "🐷" : "🐶";
+  var icon = "🐶";
   $("hudLives").textContent = lives > 0 ? icon.repeat(Math.min(6, lives)) : "—";
   $("hudLeft").textContent = pelletsLeft;
   var map = { rage:"fxRage", zoom:"fxZoom", magnet:"fxMagnet", freeze:"fxFreeze" };
@@ -734,26 +715,13 @@ function drawPlayer(){
   ctx.save();
   ctx.translate(x, y);
   var face = DIRS[player.dir][0] < 0 ? -1 : 1;
-  if(mode === "pig"){
-    /* flapping wings */
-    var flap = Math.sin(elapsed*16) * 5;
-    ctx.fillStyle = "rgba(240,248,255,.92)";
-    [-1,1].forEach(function(s){
-      ctx.save();
-      ctx.translate(s*CELL*0.28, -CELL*0.18);
-      ctx.rotate(s * (0.5 + flap*0.03));
-      ctx.beginPath(); ctx.ellipse(s*CELL*0.22, 0, CELL*0.26, CELL*0.11, s*0.5, 0, Math.PI*2); ctx.fill();
-      ctx.restore();
-    });
-  } else {
-    /* little red cape */
-    ctx.fillStyle = "#d33f2e";
-    ctx.beginPath();
-    ctx.moveTo(-face*CELL*0.1, -CELL*0.1);
-    ctx.lineTo(-face*CELL*0.62, Math.sin(elapsed*10)*3 + CELL*0.12);
-    ctx.lineTo(-face*CELL*0.1, CELL*0.28);
-    ctx.closePath(); ctx.fill();
-  }
+  /* little red cape */
+  ctx.fillStyle = "#d33f2e";
+  ctx.beginPath();
+  ctx.moveTo(-face*CELL*0.1, -CELL*0.1);
+  ctx.lineTo(-face*CELL*0.62, Math.sin(elapsed*10)*3 + CELL*0.12);
+  ctx.lineTo(-face*CELL*0.1, CELL*0.28);
+  ctx.closePath(); ctx.fill();
   /* tint halo */
   ctx.fillStyle = character.tint;
   ctx.globalAlpha = 0.35;
@@ -849,7 +817,7 @@ requestAnimationFrame(loop);
 "use strict";
 /* ============================== UI WIRING ============================== */
 function renderCharGrid(){
-  var list = mode === "pig" ? PIGS : DOGS;
+  var list = DOGS;
   var grid = $("charGrid");
   grid.innerHTML = "";
   list.forEach(function(ch){
@@ -867,19 +835,8 @@ function renderCharGrid(){
     });
     grid.appendChild(b);
   });
-  $("puRageName").textContent = mode === "pig" ? "Bacon Rage" : "Steak Rage";
+  $("puRageName").textContent = "Steak Rage";
 }
-function setMode(m){
-  mode = m;
-  character = (m === "pig" ? PIGS : DOGS)[0];
-  $("tabPig").setAttribute("aria-selected", m === "pig" ? "true" : "false");
-  $("tabDog").setAttribute("aria-selected", m === "dog" ? "true" : "false");
-  $("menuTitle").textContent = m === "pig" ? "Choose your flyer" : "Choose your dog — K0DOG kennel";
-  renderCharGrid();
-  if(state === "menu") startLevel(1);
-}
-$("tabPig").addEventListener("click", function(){ setMode("pig"); });
-$("tabDog").addEventListener("click", function(){ setMode("dog"); });
 
 function showOverlay(id){
   $("menuOverlay").classList.toggle("hidden", id !== "menu");
